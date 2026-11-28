@@ -400,12 +400,12 @@ function crearLectorTutoria(selector, velocidad, estado, ocupado) {
   return {hablar, detener};
 }
 
-</script></head>
+</script><style id="phonon-credits-style">.info-access-row{display:inline-flex;align-items:center;gap:.35rem;flex:none;max-width:100%}.info-access-row>.phonon-info-trigger{flex:none;min-width:2.15rem;padding:.3rem;border-radius:50%;aspect-ratio:1}.phonon-info-dialog{max-width:min(34rem,calc(100% - 2rem));max-height:85vh;overflow:auto;color:CanvasText;background:Canvas;border:1px solid currentColor;border-radius:1rem;padding:1.1rem}.phonon-info-dialog::backdrop{background:#0007}</style></head>
 <body>
 <a class="skip" href="#title">Saltar a la diapositiva</a>
 <header id="cover-bar" class="bar">
 <div class="tools">
-<button id="info" class="info-icon" aria-label="Información" aria-haspopup="dialog"><span aria-hidden="true">i</span></button>
+
 <button id="cover-listen" >Escuchar</button><button id="cover-stop" disabled>Detener</button>
 <details id="voice-tools" class="top-menu">
 <summary>Elegir voz y velocidad</summary>
@@ -419,7 +419,7 @@ function crearLectorTutoria(selector, velocidad, estado, ocupado) {
 </div>
 </details>
 </div>
-<details id="access-tools" class="top-menu">
+<div class="info-access-row"><button id="info" class="info-icon" aria-label="Información" aria-haspopup="dialog"><span aria-hidden="true">i</span></button><details id="access-tools" class="top-menu">
 <summary>Accesibilidad</summary>
 <div class="top-panel access-panel">
 <div class="size-tools"><button id="smaller" aria-label="Reducir texto">A−</button><output id="text-size" aria-live="polite">100 %</output><button id="larger" aria-label="Ampliar texto">A+</button></div>
@@ -428,7 +428,7 @@ function crearLectorTutoria(selector, velocidad, estado, ocupado) {
 <label class="motion-choice"><input id="access-motion" type="checkbox"> Desactivar animaciones</label>
 <button id="access-reset">Presentación original</button>
 </div>
-</details>
+</details></div>
 </header>
 <main id="stage"></main>
 <footer class="bottom">
@@ -1131,6 +1131,7 @@ function showGuide(event) {
     sources.append(listItem);
   });
   panelBody.append(sources,element('p',null,'Hugo, Elena y Álex son personajes ficticios. Los retratos de Hugo y Elena son imágenes fotográficas generadas para esta tutoría.'));
+  panelBody.insertAdjacentHTML("beforeend", "<section class=\"phonon-credits\" aria-label=\"Voces y licencias\"><h3>Voces y licencias</h3><p><a href=\"https://huggingface.co/gradium/phonon-40m-es\">Phonon 40M Español</a> de Gradium · versión Q8 · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/deed.es\">CC BY-NC 4.0</a> (uso no comercial).</p><p><a href=\"https://huggingface.co/gradium/phonon-voices\">Catálogo de voces de Gradium</a> · <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache 2.0</a>.</p></section>");
 }
 
 function showSettings(event) {
